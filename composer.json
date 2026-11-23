@@ -1,0 +1,11 @@
+{
+  "name": "loriva/website",
+  "description": "Loriva AI marketing website",
+  "type": "project",
+  "require": {
+    "php": ">=8.2"
+  },
+  "suggest": {
+    "phpmailer/phpmailer": "Required only when MAIL_DRIVER=smtp (composer require phpmailer/phpmailer)"
+  }
+}

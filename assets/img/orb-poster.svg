@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+  <!-- Static poster for the voice orb: shown before WebGL loads, under reduced motion, or without WebGL. -->
+  <defs>
+    <radialGradient id="body" cx="42%" cy="36%" r="64%">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".45" stop-color="#DCF3EE"/>
+      <stop offset=".8" stop-color="#7CC9B9"/>
+      <stop offset="1" stop-color="#0E8A72"/>
+    </radialGradient>
+    <radialGradient id="rim" cx="50%" cy="50%" r="50%">
+      <stop offset=".82" stop-color="#0E8A72" stop-opacity="0"/>
+      <stop offset=".97" stop-color="#0E8A72" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#0E8A72" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset=".6" stop-color="#2DD4BF" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="1.1" fill="#0E8A72" fill-opacity=".28"/>
+    </pattern>
+    <clipPath id="clip"><circle cx="240" cy="240" r="170"/></clipPath>
+  </defs>
+  <circle cx="240" cy="240" r="236" fill="url(#halo)"/>
+  <circle cx="240" cy="240" r="170" fill="url(#body)" fill-opacity=".9"/>
+  <g clip-path="url(#clip)" opacity=".55"><rect x="60" y="60" width="360" height="360" fill="url(#dots)"/></g>
+  <g fill="none" stroke="#0E8A72" stroke-linecap="round" opacity=".55">
+    <path d="M90 240 C 130 200, 160 280, 200 240 S 280 190, 320 240 S 370 280, 390 240" stroke-width="2"/>
+    <path d="M100 252 C 140 226, 170 274, 210 250 S 280 214, 320 252 S 365 270, 380 252" stroke-width="1.2" opacity=".6"/>
+  </g>
+  <circle cx="240" cy="240" r="172" fill="url(#rim)"/>
+</svg>

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /handlers/
+
+# CUSTOMIZE: update the domain if it differs from APP_URL
+Sitemap: https://loriva.ai/sitemap.xml

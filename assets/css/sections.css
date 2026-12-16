@@ -375,13 +375,16 @@
 .flow__desc { margin-top: var(--space-2); font-size: 15px; color: var(--color-graphite); }
 .flow__detail { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--hairline); font-size: 14px; color: var(--color-slate); }
 
-/* Desktop: simple grid, 4 per row (pure CSS, no JS needed) */
+/* Desktop: 4 per row, and a shorter last row is centered (no empty gap on the right). */
 @media (min-width: 1024px) {
   .flow__list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: var(--space-5);
     padding-left: 0;
   }
+  .flow__item { flex: 0 0 calc((100% - 3 * var(--space-5)) / 4); }
   .flow__list::before, .flow__list::after, .flow__item::before { display: none; }
   .flow__card { height: 100%; }
 }

@@ -3,10 +3,10 @@
  * Loriva AI — PHP render helpers shared by every page.
  *
  *   icon()          inline SVG line icons (24px grid, currentColor stroke)
- *   logo()          wordmark + teal waveform mark
+ *   logo()          company mark (assets/img/logo-mark.png) + "Loriva AI" wordmark
  *   button()        ink pill buttons (filled / outline / ghost / light)
- *   sectionLabel()  small-caps teal label
- *   displayTitle()  serif headline; wrap the signature word in *asterisks* → teal italic
+ *   sectionLabel()  Title Case eyebrow chip above a headline
+ *   displayTitle()  serif Title Case headline (*word* → <em class="signature">, styled neutral)
  *   proofPoint()    the signature metric formula (label → icon → number → caption)
  *   statCard()      proofPoint() inside a mist tilt card
  *   callFlow()      the 7-step call-flow section (works without JS as a static list)
@@ -82,7 +82,11 @@ function icon(string $name, int $size = 24, string $class = 'icon'): string
 /** Loriva AI wordmark (text only). $variant: 'ink' | 'light'. */
 function logo(string $variant = 'ink'): string
 {
-    return '<span class="logo logo--' . e($variant) . '">Loriva AI</span>';
+    // The mark is decorative here: every logo() sits inside a link labelled "Loriva AI home".
+    return '<span class="logo logo--' . e($variant) . '">'
+        . '<img class="logo__mark" src="' . e(asset('img/logo-mark.png')) . '" width="136" height="128" alt="" decoding="async">'
+        . '<span class="logo__text">Loriva AI</span>'
+        . '</span>';
 }
 
 /**
@@ -107,10 +111,10 @@ function button(string $label, string $href = '', string $variant = 'primary', a
     return '<a class="' . e($class) . '" href="' . e(url($href)) . '"' . $attrString . '>' . $inner . '</a>';
 }
 
-/** Small-caps teal section label. */
+/** Eyebrow chip above a section headline. */
 function sectionLabel(string $text, string $tag = 'p'): string
 {
-    return '<' . $tag . ' class="label">' . e($text) . '</' . $tag . '>';
+    return '<' . $tag . ' class="eyebrow">' . e($text) . '</' . $tag . '>';
 }
 
 /**
@@ -128,15 +132,19 @@ function displayTitle(string $text, string $tag = 'h2', string $class = 'display
  * Proof point: teal icon → big number (count-up) → small-caps label → caption.
  * $value may be "99.2%", "1.8s", "12,400+" or a placeholder like "[XX]%".
  * Count-up only runs for numeric values; thousands separators are preserved.
+ * Bounded values such as "<1 Sec" render static (counting up to 1 would read "<0 Sec" first).
  */
 function proofPoint(string $label, string $value, string $caption, string $iconName = 'arrow-up'): string
 {
     $numeric = preg_match('/^([^\d\-]*)(-?\d{1,3}(?:,\d{3})+(?:\.\d+)?|-?\d+(?:\.\d+)?)(.*)$/', $value, $m) === 1;
+    if (preg_match('/^[<>≤≥~]/u', $value)) {
+        $numeric = false;
+    }
     $valueHtml = $numeric
         ? '<span class="proof__value" data-count="' . e(str_replace(',', '', $m[2])) . '"'
             . (str_contains($m[2], ',') ? ' data-group="1"' : '')
             . ' data-prefix="' . e($m[1]) . '" data-suffix="' . e($m[3]) . '">' . e($value) . '</span>'
-        : '<span class="proof__value proof__value--placeholder">' . e($value) . '</span>';
+        : '<span class="proof__value' . (str_contains($value, '[') ? ' proof__value--placeholder' : '') . '">' . e($value) . '</span>';
     return '<div class="proof">'
         . '<span class="proof__icon">' . icon($iconName, 20) . '</span>'
         . $valueHtml
@@ -155,8 +163,8 @@ function statCard(string $label, string $value, string $caption, string $iconNam
 }
 
 /**
- * Call-flow section. Without JS it is an ordered list of cards; call-flow.js upgrades it
- * to a pinned 3D track on desktop or a drawn vertical timeline on smaller screens.
+ * Call-flow section: an ordered list of step cards. A vertical timeline below 1024px and a
+ * simple 4-column grid above it (pure CSS). call-flow.js only adds gentle reveal motion.
  */
 function callFlow(array $steps, bool $expanded = false): string
 {
@@ -164,17 +172,6 @@ function callFlow(array $steps, bool $expanded = false): string
     ob_start(); ?>
     <div class="flow" data-call-flow data-steps="<?= $count ?>">
       <div class="flow__stage">
-        <svg class="flow__wave" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="flowWaveGrad" x1="0" x2="1" y1="0" y2="0">
-              <stop offset="0" stop-color="#0E8A72" stop-opacity=".15"/>
-              <stop offset=".5" stop-color="#0E8A72"/>
-              <stop offset="1" stop-color="#2DD4BF" stop-opacity=".5"/>
-            </linearGradient>
-          </defs>
-          <path class="flow__wave-track" d="M0 100 C 100 40, 200 160, 300 100 S 500 40, 600 100 S 800 160, 900 100 S 1100 40, 1200 100"/>
-          <path class="flow__wave-line" d="M0 100 C 100 40, 200 160, 300 100 S 500 40, 600 100 S 800 160, 900 100 S 1100 40, 1200 100"/>
-        </svg>
         <ol class="flow__list">
           <?php foreach ($steps as $i => $step): $n = $i + 1; ?>
           <li class="flow__item">
@@ -193,11 +190,6 @@ function callFlow(array $steps, bool $expanded = false): string
           <?php endforeach; ?>
         </ol>
       </div>
-      <p class="flow__progress" aria-hidden="true">
-        <span class="label">Step</span>
-        <span class="flow__progress-num"><span data-flow-current>1</span> / <?= $count ?></span>
-        <span class="flow__progress-bar"><span data-flow-bar></span></span>
-      </p>
     </div>
     <?php
     return (string) ob_get_clean();

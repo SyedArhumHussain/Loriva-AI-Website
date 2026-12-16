@@ -27,7 +27,7 @@ $controls = [
 <section class="page-hero" aria-labelledby="page-title">
   <div class="container page-hero__inner">
     <?= sectionLabel('Security') ?>
-    <?= displayTitle('Patient trust, *engineered in.*', 'h1', 'display-hero', 'page-title') ?>
+    <?= displayTitle('HIPAA-Aware Controls for Patient Data', 'h1', 'display-hero', 'page-title') ?>
     <p class="sub prose">Loriva AI is designed with HIPAA-aware data controls. Here is exactly what that means in practice.</p>
   </div>
 </section>
@@ -35,8 +35,8 @@ $controls = [
 <section class="section" aria-labelledby="controls-title">
   <div class="container">
     <header class="section__head" data-reveal>
-      <?= sectionLabel('Data controls') ?>
-      <h2 class="display" id="controls-title">Controls you can <em class="signature">check.</em></h2>
+      <?= sectionLabel('Data Controls') ?>
+      <h2 class="display" id="controls-title">Data Controls Your Team Can Verify</h2>
     </header>
     <div class="feature-grid" data-reveal-group>
       <?php foreach ($controls as $c): ?>
@@ -55,8 +55,8 @@ $controls = [
 <section class="section" aria-labelledby="access-title">
   <div class="container split">
     <div class="split__copy" data-reveal>
-      <?= sectionLabel('Access model') ?>
-      <h2 class="display" id="access-title">The right people, <em class="signature">the right data.</em></h2>
+      <?= sectionLabel('Access Model') ?>
+      <h2 class="display" id="access-title">Role-Based Access for Every Location</h2>
       <p class="prose">Access is organized by role and by location. Admins invite staff, assign roles and can remove access at any time. Support access by our team is off by default and must be granted per request.</p>
     </div>
     <ul class="checklist" role="list" data-reveal-group>
@@ -73,8 +73,8 @@ $controls = [
   <div class="container">
     <div class="card card--mist card--lg handoff" data-reveal>
       <div class="handoff__copy">
-        <?= sectionLabel('Escalation policy') ?>
-        <h2 class="display" id="esc-title">When in doubt, <em class="signature">a person decides.</em></h2>
+        <?= sectionLabel('Escalation Policy') ?>
+        <h2 class="display" id="esc-title">When in Doubt, a Person Decides</h2>
         <div class="prose">
           <p>Clinical questions, emergencies and ambiguous cases are transferred to your staff immediately. If a caller describes an emergency, Loriva AI tells them to hang up and call emergency services, then alerts your team.</p>
         </div>
@@ -88,13 +88,13 @@ $controls = [
 <section class="section" aria-labelledby="review-title">
   <div class="container split">
     <div class="split__copy" data-reveal>
-      <?= sectionLabel('Security review') ?>
-      <h2 class="display" id="review-title">Running a <em class="signature">vendor review?</em></h2>
+      <?= sectionLabel('Security Review') ?>
+      <h2 class="display" id="review-title">Support for Your Vendor Security Review</h2>
       <p class="prose">We are happy to complete your security questionnaire, walk your team through our architecture and share our BAA. Email <a href="mailto:<?= e($LORIVA['email']) ?>?subject=Security%20review"><?= e($LORIVA['email']) ?></a> with “Security review” in the subject.</p>
       <?= button('Request a security review', 'mailto:' . $LORIVA['email'] . '?subject=Security%20review', 'primary', [], true) ?>
     </div>
     <div class="card card--mist" data-reveal>
-      <h3 class="label">What we can share</h3>
+      <h3 class="label">What We Can Share</h3>
       <ul class="checklist" role="list">
         <li><?= icon('file', 22) ?>Completed security questionnaires</li>
         <li><?= icon('file', 22) ?>Architecture and data-flow diagrams</li>

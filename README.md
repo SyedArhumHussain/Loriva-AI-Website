@@ -112,7 +112,7 @@ Edit `$HERO_LINES` in `includes/content.php`. Lines change every 3.2s (`data-int
 
 ## Disabling 3D effects
 
-- **All 3D at once:** set `const DISABLE_3D = true;` at the top of `assets/js/main.js`. This turns off the WebGL orb (the static poster shows instead), tilt cards, the pinned 3D call-flow (a vertical timeline shows instead), the coverflow carousel and the footer waveform.
+- **All 3D at once:** set `const DISABLE_3D = true;` at the top of `assets/js/main.js`. This turns off the WebGL orb (the static poster shows instead), tilt cards, the coverflow carousel and the footer waveform.
 - **Only the orb:** set `'orb' => false` in a page's `$page` array to skip loading Three.js on that page.
 - **Reduced motion:** users with `prefers-reduced-motion: reduce` get the static version automatically: poster orb, no tilt, no parallax, no pinning, and a crossfade for the slogan.
 - **Low-power devices:** the orb is skipped when Save-Data is on, or the device reports ≤2 CPU cores or ≤2 GB memory, or WebGL isn't available.
@@ -143,6 +143,6 @@ includes/  config.php · head.php · header.php · footer.php · lead-modal.php 
 handlers/  demo-request.php · session.php
 assets/css tokens · base · components · sections · footer · lead
 assets/js  main.js · hero-orb.js · call-flow.js · footer.js · tilt.js · rotator.js · lead-modal.js · forms.js
-assets/img orb-poster.svg · og-image.png · favicon.svg · logo.svg
+assets/img orb-poster.svg · og-image.png · logo-mark.png (header/footer) · logo.png · favicon-32.png · icon-192.png · apple-touch-icon.png
 .htaccess · router.php (dev) · robots.txt · .env.example · composer.json
 ```

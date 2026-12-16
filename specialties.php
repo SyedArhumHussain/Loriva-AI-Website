@@ -14,7 +14,7 @@ require __DIR__ . '/includes/header.php';
 <section class="page-hero" aria-labelledby="page-title">
   <div class="container page-hero__inner">
     <?= sectionLabel('Specialties') ?>
-    <?= displayTitle('Built for the way *your clinic* books.', 'h1', 'display-hero', 'page-title') ?>
+    <?= displayTitle('Built for the Way Your Clinic Books Appointments', 'h1', 'display-hero', 'page-title') ?>
     <p class="sub prose">Each specialty has its own visit types, recall cycles and red flags. Loriva AI is configured for yours, and it always hands clinical calls to your staff.</p>
     <nav aria-label="Specialties on this page">
       <ul class="btn-row" role="list">
@@ -45,7 +45,7 @@ require __DIR__ . '/includes/header.php';
         </ul>
       </div>
       <div class="card card--mist">
-        <h3 class="label">Typical calls</h3>
+        <h3 class="label">Typical Calls</h3>
         <ul class="calls" role="list">
           <?php foreach ($s['calls'] as $c): ?>
           <li><?= e($c) ?></li>
@@ -60,7 +60,7 @@ require __DIR__ . '/includes/header.php';
 <section class="section cta-band" aria-labelledby="cta-title">
   <div class="container">
     <div class="card card--mist card--lg" data-reveal>
-      <h2 class="display" id="cta-title">Don't see your specialty? <em class="signature">Ask us.</em></h2>
+      <h2 class="display" id="cta-title">Don't See Your Specialty? Talk to Our Team</h2>
       <div class="btn-row"><?= button('Book a Demo', 'book-demo', 'primary', [], true) ?></div>
     </div>
   </div>

@@ -17,20 +17,38 @@ declare(strict_types=1);
  * Numeric values count up on scroll; commas and +/%/s suffixes are kept.
  * ------------------------------------------------------------------ */
 $PROOF_POINTS = [
-    ['value' => '99.2%',   'label' => 'LIVE CALLS ANSWERED',  'caption' => 'of inbound calls',            'icon' => 'phone-in'],
-    ['value' => '1.8s',    'label' => 'FASTEST RESPONSE',     'caption' => 'average answer time',         'icon' => 'bolt'],
-    ['value' => '12,400+', 'label' => 'APPOINTMENTS SECURED', 'caption' => 'bookings completed',          'icon' => 'calendar'],
-    ['value' => '38%',     'label' => 'NO-SHOWS RECOVERED',   'caption' => 'through proactive outreach',  'icon' => 'refresh'],
+    ['value' => '99.2%',   'label' => 'Live Calls Answered',  'caption' => 'of inbound calls',            'icon' => 'phone-in'],
+    ['value' => '<1 Sec',  'label' => 'Fastest Response',     'caption' => 'average answer time',         'icon' => 'bolt'],
+    ['value' => '12,400+', 'label' => 'Appointments Secured', 'caption' => 'bookings completed',          'icon' => 'calendar'],
+    ['value' => '38%',     'label' => 'No-Shows Recovered',   'caption' => 'through proactive outreach',  'icon' => 'refresh'],
+];
+
+/* Without / with Loriva AI (home). Keep claims factual: no guaranteed outcomes. CUSTOMIZE */
+$COMPARISON = [
+    'without' => [
+        'After-hours calls go to voicemail and wait until morning.',
+        'Patients wait on hold while the front desk juggles the phone and the waiting room.',
+        'Staff call patients back to confirm, reschedule and remind.',
+        'Late cancellations leave open slots that nobody fills.',
+        'Clinical questions land with whoever happens to pick up.',
+    ],
+    'with' => [
+        'Every call is answered from your existing number, day or night.',
+        'Appointments are booked against live provider availability.',
+        'Confirmations and reminders go out automatically by SMS.',
+        'Open slots can be offered to patients on your waitlist.',
+        'Clinical, urgent or unclear calls go to staff with a short summary.',
+    ],
 ];
 
 /* What Loriva does (home §5.3) */
 $FEATURES = [
-    ['icon' => 'phone-in', 'title' => 'Answers every call',    'text' => 'Instant pickup, 24/7, with no IVR maze.'],
-    ['icon' => 'calendar', 'title' => 'Books & reschedules',   'text' => 'Live provider availability, with no double-booking.'],
-    ['icon' => 'chat',     'title' => 'Handles routine questions', 'text' => 'Hours, location, prep instructions and policies.'],
-    ['icon' => 'bell',     'title' => 'Sends reminders',       'text' => 'SMS and email confirmations and reminders.'],
-    ['icon' => 'refresh',  'title' => 'Recovers no-shows',     'text' => 'Automatic outreach to rebook missed appointments.'],
-    ['icon' => 'shield',   'title' => 'Insurance & intake, with strict controls', 'text' => 'Benefits checks and pre-visit intake with minimum-necessary data handling.'],
+    ['icon' => 'phone-in', 'title' => 'Answers Every Call',    'text' => 'Patients reach a friendly voice right away, day or night, with no phone menu to navigate.'],
+    ['icon' => 'calendar', 'title' => 'Books and Reschedules',  'text' => 'Appointments are checked against live provider availability, so the same slot is never booked twice.'],
+    ['icon' => 'chat',     'title' => 'Answers Routine Questions', 'text' => 'Opening hours, directions, visit preparation, and clinic policies, answered the same way every time.'],
+    ['icon' => 'bell',     'title' => 'Sends Reminders',       'text' => 'Confirmations and reminders go out by SMS and email on the schedule your clinic sets.'],
+    ['icon' => 'refresh',  'title' => 'Follows Up on No-Shows', 'text' => 'Patients who miss a visit get a follow-up message with an easy way to rebook.'],
+    ['icon' => 'shield',   'title' => 'Collects Intake Details', 'text' => 'Insurance and pre-visit details are collected with minimum-necessary data handling.'],
 ];
 
 /* Call flow (home §5.5, expanded on how-it-works). 'detail' only shows on how-it-works. */
@@ -92,11 +110,11 @@ $SPECIALTIES = [
 
 /* Technology stack (home §5.7 + technology.php) — CUSTOMIZE vendor names to match your deployment */
 $TECH_STACK = [
-    ['icon' => 'phone',    'mono' => 'VOICE',   'title' => 'Voice Infrastructure', 'vendor' => 'Twilio',            'text' => 'Carrier-grade call routing.'],
-    ['icon' => 'mic',      'mono' => 'STT',     'title' => 'Speech-to-Text',       'vendor' => 'Whisper via Groq',   'text' => 'Optimized for low-latency recognition.'],
-    ['icon' => 'speaker',  'mono' => 'TTS',     'title' => 'Text-to-Speech',       'vendor' => 'ElevenLabs',         'text' => 'Natural, clinic-appropriate voice.'],
+    ['icon' => 'phone',    'mono' => 'VOICE',   'title' => 'Voice Infrastructure', 'vendor' => 'LiveKit + Twilio',   'text' => 'Real-time voice streaming on LiveKit, carrier-grade phone lines through Twilio.'],
+    ['icon' => 'mic',      'mono' => 'STT',     'title' => 'Speech-to-Text',       'vendor' => 'Whisper + Deepgram', 'text' => 'Optimized for low-latency recognition.'],
+    ['icon' => 'speaker',  'mono' => 'TTS',     'title' => 'Text-to-Speech',       'vendor' => 'Cartesia + ElevenLabs', 'text' => 'Natural, clinic-appropriate voice.'],
     ['icon' => 'cpu',      'mono' => 'LLM',     'title' => 'AI Orchestration',     'vendor' => 'LLM + Redis',        'text' => 'LLM-driven conversation with session memory via Redis.'],
-    ['icon' => 'database', 'mono' => 'DB',      'title' => 'Booking Storage',      'vendor' => 'PostgreSQL',         'text' => 'Structured, auditable appointment records.'],
+    ['icon' => 'database', 'mono' => 'DB',      'title' => 'Booking Storage',      'vendor' => 'PostgreSQL + Supabase', 'text' => 'Structured, auditable appointment records.'],
     ['icon' => 'mail',     'mono' => 'NOTIFY',  'title' => 'Notifications',        'vendor' => 'Twilio SMS + SendGrid', 'text' => 'Immediate confirmations by SMS and email.'],
 ];
 

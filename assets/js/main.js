@@ -13,7 +13,7 @@ import { initRotators } from './rotator.js';
 import { initLeadModal } from './lead-modal.js';
 import { bindAjaxForm } from './forms.js';
 
-const DISABLE_3D = false; // CUSTOMIZE: true = no orb, tilt, 3D call-flow, coverflow, footer ambient
+const DISABLE_3D = false; // CUSTOMIZE: true = no orb, tilt, coverflow, footer ambient
 
 const doc = document.documentElement;
 doc.classList.remove('no-js');
@@ -409,7 +409,7 @@ initCountUp();
 initChips();
 if (!DISABLE_3D) initOrb();
 initOrbEnergy();
-if (!DISABLE_3D) initCallFlow();
+initCallFlow();
 initDecision();
 initCarousel();
 initSampleDialog();

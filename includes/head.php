@@ -30,7 +30,7 @@ $jsonLd = [
             '@id'   => absolute_url('#organization'),
             'name'  => $LORIVA['name'],
             'url'   => absolute_url(),
-            'logo'  => absolute_url('assets/img/logo.svg'),
+            'logo'  => absolute_url('assets/img/logo.png'),
             'email' => $LORIVA['email'],
             'description' => $LORIVA['description'],
         ],
@@ -69,7 +69,9 @@ $jsonLd = [
   <meta name="twitter:description" content="<?= e($page['description']) ?>">
   <meta name="twitter:image" content="<?= e($ogImage) ?>">
 
-  <link rel="icon" href="<?= e(url('assets/img/favicon.svg')) ?>" type="image/svg+xml">
+  <link rel="icon" href="<?= e(url('assets/img/favicon-32.png')) ?>" type="image/png" sizes="32x32">
+  <link rel="icon" href="<?= e(url('assets/img/icon-192.png')) ?>" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="<?= e(url('assets/img/apple-touch-icon.png')) ?>">
 
   <!-- Fonts: Libre Caslon Text (display), Geist + Geist Mono (UI). display=swap keeps text visible. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">

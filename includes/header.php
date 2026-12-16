@@ -26,7 +26,8 @@ $active = current_page();
     </ul>
 
     <div class="nav__actions">
-      <?= button('Book a Demo', 'book-demo', 'primary', ['class' => 'btn--sm']) ?>
+      <?= button('Hear a Sample Call', 'how-it-works#sample-call-transcript', 'secondary', ['class' => 'btn--sm', 'data-open-sample' => '', 'aria-haspopup' => 'dialog']) ?>
+      <?= button('Book a Demo', 'book-demo', 'primary', ['class' => 'btn--sm'], true) ?>
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-menu-open>
         <?= icon('menu') ?>
       </button>

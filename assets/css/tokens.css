@@ -1,12 +1,17 @@
 /* ==========================================================================
    Loriva AI — design tokens
    CUSTOMIZE: brand colors, type scale, radii and motion live here only.
-   Rule: monochrome + ONE teal accent. Teal on light pages is for the signature
-   word, small-caps labels and icons/accents only. Never a large light-page fill.
+   Rule: monochrome + ONE teal family. Deep teal fills buttons; a very pale teal
+   tint may wash a hero/section background; bright teal is for the signature word,
+   labels and icons.
    ========================================================================== */
 :root {
   /* Color */
   --color-loriva-teal: #0E8A72;   /* brand accent (light pages) */
+  --color-teal-deep:   #0B6657;   /* button fills, strong links (AA on white) */
+  --color-teal-deeper: #08503F;   /* button hover */
+  --color-teal-tint:   #EAF6F2;   /* pale washes: hero background, eyebrow chips */
+  --color-teal-tint-2: #F5FBF9;
   --color-teal-glow:   #2DD4BF;   /* glow accent — dark surfaces only */
   --color-teal-soft:   #5EEAD4;   /* footer slogan */
   --color-deep-pine:   #0B1F24;   /* dark surfaces */
@@ -30,13 +35,13 @@
   --font-sans:  "Geist", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono:  "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --fs-display:    clamp(48px, 7vw, 92px);
-  --fs-display-2:  clamp(36px, 5vw, 60px);   /* section display headlines */
+  --fs-display:    clamp(38px, 4.6vw, 60px);
+  --fs-display-2:  clamp(30px, 3.3vw, 44px);  /* section display headlines */
   --fs-heading-lg: 40px;
   --fs-heading:    32px;
   --fs-heading-sm: 24px;
-  --fs-sub:        20px;
-  --fs-body:       16px;
+  --fs-sub:        17px;
+  --fs-body:       15px;
   --fs-body-sm:    14px;
   --fs-label:      12px;
 

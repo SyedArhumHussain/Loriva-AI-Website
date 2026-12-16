@@ -33,8 +33,8 @@ $cls = fn (string $k): string => isset($errors[$k]) ? ' has-error' : '';
 
 <section class="page-hero" aria-labelledby="page-title">
   <div class="container page-hero__inner">
-    <?= sectionLabel('Book a demo') ?>
-    <?= displayTitle('Hear Loriva AI answer *your clinic.*', 'h1', 'display-hero', 'page-title') ?>
+    <?= sectionLabel('Book a Demo') ?>
+    <?= displayTitle('See Loriva AI Answer Calls for Your Clinic', 'h1', 'display-hero', 'page-title') ?>
     <p class="sub prose">Tell us a little about your clinic. We'll set up a short call and show Loriva AI working with your visit types.</p>
   </div>
 </section>
@@ -115,7 +115,7 @@ $cls = fn (string $k): string => isset($errors[$k]) ? ' has-error' : '';
     </form>
 
     <aside aria-labelledby="expect-title">
-      <?= sectionLabel('What to expect') ?>
+      <?= sectionLabel('What to Expect') ?>
       <h2 class="h" id="expect-title">Your demo, step by step</h2>
       <ol class="expect mt-6" role="list">
         <li><div><b>A reply within one business day</b><span>We'll confirm a time that suits your front desk.</span></div></li>
@@ -124,7 +124,7 @@ $cls = fn (string $k): string => isset($errors[$k]) ? ' has-error' : '';
         <li><div><b>A pilot plan</b><span>If it's a fit, we outline integrations, escalation rules and timelines.</span></div></li>
       </ol>
       <div class="card card--mist mt-8">
-        <p class="label">Prefer email?</p>
+        <p class="label">Prefer Email?</p>
         <p class="mt-2"><a href="mailto:<?= e($LORIVA['email']) ?>"><?= e($LORIVA['email']) ?></a></p>
       </div>
     </aside>

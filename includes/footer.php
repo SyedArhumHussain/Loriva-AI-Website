@@ -23,7 +23,7 @@ declare(strict_types=1);
       </div>
 
       <div class="footer__cta">
-        <h2 class="footer__cta-title">See Loriva AI on your clinic's phone line.</h2>
+        <h2 class="footer__cta-title">See Loriva AI on Your Clinic's Phone Line</h2>
         <p class="footer__cta-text">30 minutes, built around your visit types and call volume.</p>
         <?= button('Book a Demo', 'book-demo', 'light', [], true) ?>
       </div>
@@ -69,8 +69,8 @@ declare(strict_types=1);
 <dialog class="modal" id="sample-call" aria-labelledby="sample-title" data-sample-dialog>
   <div class="modal__head">
     <div>
-      <p class="label">Sample call</p>
-      <h2 class="modal__title" id="sample-title">A routine booking, start to finish</h2>
+      <p class="label">Sample Call</p>
+      <h2 class="modal__title" id="sample-title">A Routine Booking, Start to Finish</h2>
     </div>
     <button class="icon-btn" type="button" aria-label="Close sample call" data-sample-close><?= icon('close') ?></button>
   </div>

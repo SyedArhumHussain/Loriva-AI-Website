@@ -41,33 +41,33 @@ main:focus { outline: none; }
   font-family: var(--font-serif);
   font-weight: 400;
   line-height: 1.2;
-  letter-spacing: -0.011em;
+  letter-spacing: -0.015em;
   color: var(--color-ink);
   text-wrap: balance;
 }
 .display-hero { font-size: var(--fs-display); line-height: 1.08; }
 .display      { font-size: var(--fs-display-2); }
 
-/* The signature word: teal carries the brand. No gradients. */
-.signature { color: var(--color-loriva-teal); font-style: italic; }
+/* Headlines are plain Title Case in one color. A *word* in displayTitle() still renders
+   <em class="signature">, kept neutral so older markup reads the same as the rest. */
+.signature { color: inherit; font-style: normal; }
 
 .h-lg { font-size: var(--fs-heading-lg); font-weight: 600; line-height: 1.2; letter-spacing: -0.036em; }
 .h    { font-size: var(--fs-heading);    font-weight: 600; line-height: 1.2; letter-spacing: -0.028em; }
 .h-sm { font-size: var(--fs-heading-sm); font-weight: 600; line-height: 1.25; letter-spacing: -0.025em; }
-.sub  { font-size: var(--fs-sub); font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; color: var(--color-graphite); }
+.sub  { font-size: var(--fs-sub); font-weight: 400; line-height: 1.6; letter-spacing: -0.005em; color: var(--color-slate); }
 .body-sm { font-size: var(--fs-body-sm); line-height: 1.5; }
 .muted { color: var(--color-slate); }
 
 .label {
-  font-size: var(--fs-label);
+  font-size: 13px;
   font-weight: 500;
   line-height: 1.5;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--color-loriva-teal);
+  letter-spacing: 0;
+  color: var(--color-teal-deep);
 }
 
-.prose { max-width: 560px; color: var(--color-graphite); }
+.prose { max-width: 600px; color: var(--color-slate); line-height: 1.65; }
 .prose p + p { margin-top: var(--space-4); }
 
 /* ---------- Layout ---------- */
@@ -80,8 +80,34 @@ main:focus { outline: none; }
 /* Each section carries half the gap top and bottom → 96px between sections (64px mobile). */
 .section { padding-block: calc(var(--section-gap) / 2); }
 .section--first { padding-top: var(--space-16); }
-.section__head { display: grid; gap: var(--space-4); max-width: 760px; margin-bottom: var(--space-12); }
-.section__head .prose { margin-top: var(--space-2); }
+/* Section heads are centered: eyebrow chip → serif headline → short intro. */
+.section__head {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  max-width: 760px;
+  margin: 0 auto var(--space-12);
+  text-align: center;
+}
+.section__head .prose { margin: 0 auto; }
+
+/* Eyebrow chip above section headlines (sectionLabel()). */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 5px 12px;
+  border: 1px solid rgba(14, 138, 114, .22);
+  border-radius: var(--radius-input);
+  background: var(--color-teal-tint);
+  color: var(--color-teal-deep);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+.band-dark .eyebrow { background: rgba(255, 255, 255, .06); border-color: var(--hairline-dark); color: #D7E6E4; }
 .section__head--split {
   max-width: none;
   grid-template-columns: 1fr;

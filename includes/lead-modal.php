@@ -45,8 +45,8 @@ $countryCodes = [
   <div class="lead__grid">
     <!-- Left: contact form -->
     <div class="lead__aside">
-      <p class="label">Let's talk</p>
-      <h2 class="lead__title" id="lead-title">See what Loriva AI can do for your clinic</h2>
+      <p class="label">Let's Talk</p>
+      <h2 class="lead__title" id="lead-title">See What Loriva AI Can Do for Your Clinic</h2>
       <p class="lead__intro">Leave your details and we'll get in touch, or pick a time on the calendar.</p>
 
       <form class="lead__form" method="post" action="<?= e(url('handlers/demo-request.php')) ?>" data-lead-form novalidate>
@@ -119,7 +119,7 @@ $countryCodes = [
       <div class="lead__booking-head">
         <span class="icon-tile"><?= icon('calendar') ?></span>
         <div>
-          <h3 class="lead__booking-title">Book a 30-minute demo</h3>
+          <h3 class="lead__booking-title">Book a 30-Minute Demo</h3>
           <p class="lead__booking-sub">Pick a time that works for you, and we'll walk through your clinic's calls live.</p>
         </div>
         <?php if ($lead['cal_link'] !== ''): ?>

@@ -19,7 +19,7 @@ require __DIR__ . '/includes/header.php';
 <section class="container notfound" aria-labelledby="page-title">
   <div class="hero__copy">
     <?= sectionLabel('Error 404') ?>
-    <?= displayTitle("This line's *not connected.*", 'h1', 'display-hero', 'page-title') ?>
+    <?= displayTitle("This Page Isn't Connected", 'h1', 'display-hero', 'page-title') ?>
     <p class="sub prose">The page you're looking for has moved or never existed. Loriva AI is still listening on the main line.</p>
     <div class="btn-row">
       <?= button('Back to home', '/', 'primary', [], true) ?>

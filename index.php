@@ -10,18 +10,22 @@ $page = [
     'title'       => '',
     'description' => 'Loriva AI answers every call, books and reschedules appointments, sends reminders and recovers no-shows for dental and specialty clinics. HIPAA-aware, with clinical questions handed to your staff.',
     'path'        => '',
-    'orb'         => true,
 ];
 require __DIR__ . '/includes/head.php';
 require __DIR__ . '/includes/header.php';
 ?>
 
-<!-- 5.1 Hero -->
+<!-- 5.1 Hero: centered copy, then the demo dashboard -->
 <section class="hero" aria-labelledby="hero-title">
-  <div class="container hero__grid">
+  <div class="container">
     <div class="hero__copy">
-      <p class="hero__eyebrow">Voice agent <span aria-hidden="true">·</span> Medical clinics</p>
-      <?= displayTitle('AI voice agent for *medical clinics.*', 'h1', 'display-hero hero__title', 'hero-title') ?>
+      <p class="eyebrow">Answering, Booking, and Patient Reminders</p>
+      <?= displayTitle('The AI Front Desk for Dental and Specialty Clinics', 'h1', 'display-hero hero__title', 'hero-title') ?>
+      <p class="sub hero__sub">Loriva AI answers your clinic's phone line, books appointments against live provider availability, and sends reminders by SMS. Clinical and urgent calls go to your staff with a short summary, so every patient reaches the right person.</p>
+      <div class="btn-row hero__actions">
+        <?= button('Hear a Sample Call', 'how-it-works#sample-call-transcript', 'secondary', ['data-open-sample' => '', 'aria-haspopup' => 'dialog']) ?>
+        <?= button('Book a Demo', 'book-demo', 'primary', [], true) ?>
+      </div>
 
       <!-- Rotating lines. CUSTOMIZE in includes/content.php ($HERO_LINES). Pauses on hover/focus. -->
       <div class="rotator" data-rotator data-interval="3200" tabindex="0" aria-label="Loriva AI in short (pauses on hover or focus)">
@@ -31,33 +35,18 @@ require __DIR__ . '/includes/header.php';
         </span>
         <template data-rotator-lines><?= e(json_encode($HERO_LINES, JSON_UNESCAPED_UNICODE)) ?></template>
       </div>
-
-      <p class="sub hero__sub">Loriva AI answers calls, books appointments, sends reminders and recovers no-shows, while escalating clinical and urgent cases to your staff.</p>
-      <div class="btn-row">
-        <?= button('Book a Demo', 'book-demo', 'primary', ['data-orb-trigger' => ''], true) ?>
-        <?= button('Hear a Sample Call', 'how-it-works#sample-call-transcript', 'secondary', ['data-open-sample' => '', 'data-orb-trigger' => '', 'aria-haspopup' => 'dialog']) ?>
-      </div>
-      <p class="hero__trust">No hold times <span aria-hidden="true">·</span> Escalates to humans <span aria-hidden="true">·</span> Strict data controls</p>
     </div>
 
-    <div class="orb" data-orb>
-      <img class="orb__poster" src="<?= e(url('assets/img/orb-poster.svg')) ?>" alt="" width="480" height="480" fetchpriority="high">
-      <div class="orb__shadow" aria-hidden="true"></div>
-      <div class="chips" data-chips role="group" aria-label="Example call with Loriva AI">
-        <p class="chip chip--teal">Hi! You've reached Bright Smile Dental 👋</p>
-        <p class="chip chip--status"><span class="dot" aria-hidden="true"></span>Checking Dr. Patel's availability…</p>
-        <p class="chip chip--lg">Tuesday at 10:30 AM works. Shall I confirm?</p>
-      </div>
-    </div>
+    <?php require __DIR__ . '/includes/dashboard-demo.php'; ?>
   </div>
 </section>
 
 <!-- 5.2 Proof points — CUSTOMIZE in includes/content.php ($PROOF_POINTS) -->
-<section class="section" aria-label="Results">
+<section class="section section--tight" aria-label="Results">
   <div class="container">
-    <div class="proof-row">
+    <div class="proof-strip" data-reveal-group>
       <?php foreach ($PROOF_POINTS as $p): ?>
-        <?= statCard($p['label'], $p['value'], $p['caption'], $p['icon']) ?>
+        <?= proofPoint($p['label'], $p['value'], $p['caption'], $p['icon']) ?>
       <?php endforeach; ?>
     </div>
   </div>
@@ -67,13 +56,13 @@ require __DIR__ . '/includes/header.php';
 <section class="section" aria-labelledby="does-title">
   <div class="container">
     <header class="section__head" data-reveal>
-      <?= sectionLabel('What it does') ?>
-      <h2 class="display" id="does-title">Every patient call, <em class="signature">handled.</em></h2>
+      <?= sectionLabel('Calls, Bookings, and Reminders') ?>
+      <h2 class="display" id="does-title">Front Desk Support for Every Patient Call</h2>
+      <p class="prose">Loriva AI handles scheduling, reminders, and routine questions in one conversation. Your front desk team spends less time on the phone and more time with the patients in the clinic.</p>
     </header>
     <div class="feature-grid" data-reveal-group>
       <?php foreach ($FEATURES as $f): ?>
-      <article class="card card--mist tilt" data-tilt>
-        <span class="tilt__glare" aria-hidden="true"></span>
+      <article class="card card--line">
         <span class="icon-tile"><?= icon($f['icon']) ?></span>
         <h3 class="card__title"><?= e($f['title']) ?></h3>
         <p class="card__text"><?= e($f['text']) ?></p>
@@ -83,13 +72,42 @@ require __DIR__ . '/includes/header.php';
   </div>
 </section>
 
+<!-- Without / with Loriva AI — CUSTOMIZE in includes/content.php ($COMPARISON) -->
+<section class="section" aria-labelledby="compare-title">
+  <div class="container">
+    <header class="section__head" data-reveal>
+      <?= sectionLabel('Fewer Tasks for Your Front Desk') ?>
+      <h2 class="display" id="compare-title">Take the Routine Work Out of Patient Scheduling</h2>
+      <p class="prose">Answering calls, booking visits, and confirming appointments shouldn't depend on who is free to pick up the phone. Loriva AI handles these tasks from the same line your patients already call.</p>
+    </header>
+    <div class="compare" data-reveal>
+      <div class="compare__col">
+        <p class="compare__tag"><?= icon('close', 14) ?>Without Loriva AI</p>
+        <ul class="compare__list" role="list">
+          <?php foreach ($COMPARISON['without'] as $line): ?>
+          <li><span class="compare__icon"><?= icon('close', 12) ?></span><?= e($line) ?></li>
+          <?php endforeach; ?>
+        </ul>
+      </div>
+      <div class="compare__col compare__col--with">
+        <p class="compare__tag"><?= icon('check', 14) ?>With Loriva AI</p>
+        <ul class="compare__list" role="list">
+          <?php foreach ($COMPARISON['with'] as $line): ?>
+          <li><span class="compare__icon"><?= icon('check', 12) ?></span><?= e($line) ?></li>
+          <?php endforeach; ?>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 5.4 Safe-by-design escalation -->
 <section class="section" aria-labelledby="handoff-title">
   <div class="container">
-    <div class="card card--mist card--lg handoff" data-reveal>
+    <div class="card card--line card--lg handoff" data-reveal>
       <div class="handoff__copy">
-        <?= sectionLabel('Safe by design') ?>
-        <h2 class="display" id="handoff-title">Knows when to <em class="signature">hand off.</em></h2>
+        <?= sectionLabel('Staff Escalation') ?>
+        <h2 class="display" id="handoff-title">Clinical Questions Always Go to Your Staff</h2>
         <div class="prose">
           <p>Loriva AI escalates clinical questions, emergencies and ambiguous cases to your staff immediately, with a short summary so no one has to ask the patient twice.</p>
         </div>
@@ -100,13 +118,13 @@ require __DIR__ . '/includes/header.php';
   </div>
 </section>
 
-<!-- 5.5 Call flow (signature 3D section) -->
+<!-- 5.5 Call flow -->
 <section class="section flow-section" aria-labelledby="flow-title">
   <div class="container">
     <header class="section__head" data-reveal>
-      <?= sectionLabel('Call flow') ?>
-      <h2 class="display" id="flow-title">From first ring to <em class="signature">confirmed booking.</em></h2>
-      <p class="prose">A structured, conversational flow aligned to real clinical workflows.</p>
+      <?= sectionLabel('Call Flow') ?>
+      <h2 class="display" id="flow-title">From the First Ring to a Confirmed Booking</h2>
+      <p class="prose">Each call follows a structured conversation that matches how your clinic already schedules visits, from the greeting to the confirmation text.</p>
     </header>
     <?= callFlow($CALL_STEPS) ?>
   </div>
@@ -116,13 +134,12 @@ require __DIR__ . '/includes/header.php';
 <section class="section" aria-labelledby="spec-title">
   <div class="container">
     <header class="section__head" data-reveal>
-      <?= sectionLabel('Specialties') ?>
-      <h2 class="display" id="spec-title">Built for specialty <em class="signature">clinics.</em></h2>
+      <?= sectionLabel('Dental, Dermatology, Med-Spas, and Physical Therapy') ?>
+      <h2 class="display" id="spec-title">Configured for the Way Your Clinic Books</h2>
     </header>
     <div class="spec-grid" data-reveal-group>
       <?php foreach ($SPECIALTIES as $s): ?>
-      <article class="card card--mist tilt spec-card" data-tilt>
-        <span class="tilt__glare" aria-hidden="true"></span>
+      <article class="card card--line spec-card">
         <div class="spec-card__head">
           <span class="icon-tile"><?= icon($s['icon']) ?></span>
           <h3 class="card__title"><?= e($s['name']) ?></h3>
@@ -133,7 +150,7 @@ require __DIR__ . '/includes/header.php';
           <li><?= icon('check', 16) ?><?= e($w) ?></li>
           <?php endforeach; ?>
         </ul>
-        <p class="spec-card__call"><span class="label">Typical call</span><?= e($s['calls'][0]) ?></p>
+        <p class="spec-card__call"><span class="label">Typical Call</span><?= e($s['calls'][0]) ?></p>
         <a class="card__link" href="<?= e(url('specialties#' . $s['id'])) ?>">Learn more<span class="visually-hidden"> about <?= e($s['name']) ?></span> <?= icon('arrow-right', 16) ?></a>
       </article>
       <?php endforeach; ?>
@@ -145,15 +162,15 @@ require __DIR__ . '/includes/header.php';
 <section class="section band-dark" aria-labelledby="tech-title">
   <div class="container">
     <header class="section__head" data-reveal>
-      <?= sectionLabel('Technology') ?>
-      <h2 class="display" id="tech-title">Production-grade, <em class="signature">built for healthcare voice.</em></h2>
+      <?= sectionLabel('Voice, Speech, and Booking') ?>
+      <h2 class="display" id="tech-title">Production-Grade Technology Built for Healthcare Calls</h2>
     </header>
     <p class="pipeline-labels" aria-label="Call pipeline: caller, speech-to-text, language model, text-to-speech, booking">
       <b>Caller</b> → STT → LLM → TTS → <b>Booking</b>
     </p>
     <div class="tech-grid" data-reveal-group>
       <?php foreach ($TECH_STACK as $t): ?>
-      <article class="tech-tile tilt" data-tilt>
+      <article class="tech-tile">
         <div class="tech-tile__top"><?= icon($t['icon']) ?><span class="mono"><?= e($t['mono']) ?></span></div>
         <h3><?= e($t['title']) ?></h3>
         <p class="tech-tile__vendor"><?= e($t['vendor']) ?></p>
@@ -170,7 +187,7 @@ require __DIR__ . '/includes/header.php';
   <div class="container">
     <header class="section__head" data-reveal>
       <?= sectionLabel('Integrations') ?>
-      <h2 class="display" id="int-title">Connects to the tools your clinic <em class="signature">already uses.</em></h2>
+      <h2 class="display" id="int-title">Connects to the Tools Your Clinic Already Uses</h2>
     </header>
     <ul class="integrations" role="list" data-reveal-group>
       <?php foreach ($INTEGRATIONS as $i): ?>
@@ -188,9 +205,9 @@ require __DIR__ . '/includes/header.php';
 <section class="section" aria-labelledby="sec-title">
   <div class="container split">
     <div class="split__copy" data-reveal>
-      <?= sectionLabel('Security & data controls') ?>
-      <h2 class="display" id="sec-title">Patient trust, <em class="signature">engineered in.</em></h2>
-      <p class="prose">Loriva AI is HIPAA-aware by design. It collects only what a booking needs and keeps every action on the record.</p>
+      <?= sectionLabel('Security and Data Controls') ?>
+      <h2 class="display" id="sec-title">HIPAA-Aware Controls for Patient Data</h2>
+      <p class="prose">Loriva AI collects only the details a booking needs, limits access by role, and keeps a record of every action taken on each call.</p>
       <?= button('Read about security', 'security', 'secondary', [], true) ?>
     </div>
     <ul class="checklist" role="list" data-reveal-group>
@@ -201,12 +218,14 @@ require __DIR__ . '/includes/header.php';
   </div>
 </section>
 
-<!-- 5.10 Testimonials -->
+<!-- 5.10 Testimonials: shown only once real, approved quotes are in place.
+     Set $TESTIMONIALS_ARE_SAMPLES = false in includes/content.php to show this section. -->
+<?php if (!$TESTIMONIALS_ARE_SAMPLES): ?>
 <section class="section" aria-labelledby="quotes-title">
   <div class="container">
     <header class="section__head" data-reveal>
-      <?= sectionLabel('From the front desk') ?>
-      <h2 class="display" id="quotes-title">What clinic teams <em class="signature">tell us.</em></h2>
+      <?= sectionLabel('From the Front Desk') ?>
+      <h2 class="display" id="quotes-title">What Clinic Teams Say About Loriva AI</h2>
     </header>
     <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Testimonials">
       <div class="carousel__viewport">
@@ -238,21 +257,20 @@ require __DIR__ . '/includes/header.php';
       </div>
       <p class="visually-hidden" aria-live="polite" data-carousel-status></p>
     </div>
-    <?php if ($TESTIMONIALS_ARE_SAMPLES): ?>
-    <!-- Remove by setting $TESTIMONIALS_ARE_SAMPLES = false once real, approved quotes are in place -->
-    <p class="fine">Sample quotes. Quotes from our pilot clinics will appear here once they've approved them.</p>
-    <?php endif; ?>
   </div>
 </section>
+<?php endif; ?>
 
 <!-- 5.11 Final CTA -->
 <section class="section cta-band" aria-labelledby="cta-title">
   <div class="container">
-    <div class="card card--mist card--lg" data-reveal>
-      <h2 class="display" id="cta-title">Never miss <em class="signature">another patient call.</em></h2>
+    <div class="card card--lg cta-card" data-reveal>
+      <?= sectionLabel('Getting Started') ?>
+      <h2 class="display" id="cta-title">See Loriva AI on Your Clinic's Phone Line</h2>
+      <p class="prose">In a 30-minute demo, we walk through your visit types, providers, and call volume, then show Loriva AI booking a routine appointment.</p>
       <div class="btn-row">
-        <?= button('Book a Demo', 'book-demo', 'primary', [], true) ?>
         <?= button('Hear a Sample Call', 'how-it-works#sample-call-transcript', 'secondary', ['data-open-sample' => '', 'aria-haspopup' => 'dialog']) ?>
+        <?= button('Book a Demo', 'book-demo', 'primary', [], true) ?>
       </div>
     </div>
   </div>

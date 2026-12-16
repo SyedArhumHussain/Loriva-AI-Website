@@ -177,8 +177,8 @@ function callFlow(array $steps, bool $expanded = false): string
           <li class="flow__item">
             <article class="flow__card" tabindex="0" data-step="<?= $n ?>" aria-label="Step <?= $n ?> of <?= $count ?>: <?= e($step['title']) ?>">
               <div class="flow__card-top">
-                <span class="flow__num" aria-hidden="true"><?= str_pad((string) $n, 2, '0', STR_PAD_LEFT) ?></span>
                 <span class="icon-tile"><?= icon($step['icon']) ?></span>
+                <span class="flow__num" aria-hidden="true">Step <?= $n ?></span>
               </div>
               <h3 class="flow__title"><?= e($step['title']) ?></h3>
               <p class="flow__desc"><?= e($step['text']) ?></p>
